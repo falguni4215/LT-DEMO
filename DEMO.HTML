@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucky Lotto Demo</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #172554;
+}
+
+header {
+  background: #172554;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+.container {
+  max-width: 600px;
+  margin: 25px auto;
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 10px #ddd;
+  text-align: center;
+}
+
+.balance {
+  color: #2563eb;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  margin: 12px 0;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 7px;
+  background: #2563eb;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+button:hover { background: #1d4ed8; }
+
+.result {
+  background: #eff6ff;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+  font-size: 18px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #172554;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🍀 LUCKY LOTTO</h1>
+<p>Virtual Lottery Demo Website</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>My Virtual Wallet</h2>
+<div class="balance" id="balance">1000 Points</div>
+<p>Demo points only</p>
+</div>
+
+<div class="card">
+<h2>Choose Your Lucky Number</h2>
+<p>Select a number between 1 and 99</p>
+
+<input type="number" id="ticket"
+min="1" max="99" placeholder="Enter number">
+
+<button onclick="saveTicket()">
+Save Demo Ticket
+</button>
+
+<div id="message"></div>
+</div>
+
+<div class="card">
+<h2>My Demo Tickets</h2>
+<div id="tickets">No tickets yet</div>
+</div>
+
+<div class="card">
+<h2>Demo Lucky Draw</h2>
+<button onclick="drawNumber()">
+Generate Demo Result
+</button>
+<div class="result" id="result">
+Result will appear here
+</div>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Lucky Lotto</p>
+<p>For entertainment and testing only.</p>
+<p>No real money, tickets or prizes.</p>
+</footer>
+
+<script>
+let balance = 1000;
+let tickets = [];
+
+function saveTicket() {
+  const input = document.getElementById("ticket");
+  const number = Number(input.value);
+
+  if (!Number.isInteger(number) ||
+      number < 1 || number > 99) {
+    alert("Enter a number from 1 to 99");
+    return;
+  }
+
+  if (tickets.includes(number)) {
+    alert("This number is already selected");
+    return;
+  }
+
+  if (balance < 100) {
+    alert("Not enough demo points");
+    return;
+  }
+
+  balance -= 100;
+  tickets.push(number);
+
+  document.getElementById("balance").innerText =
+    balance + " Points";
+
+  document.getElementById("tickets").innerText =
+    tickets.join(", ");
+
+  document.getElementById("message").innerText =
+    "Demo ticket saved successfully!";
+
+  input.value = "";
+}
+
+function drawNumber() {
+  const lucky = Math.floor(Math.random() * 99) + 1;
+
+  let message = "Winning Demo Number: " + lucky;
+
+  if (tickets.includes(lucky)) {
+    message += " — You matched the demo number!";
+  } else {
+    message += " — Better luck next time!";
+  }
+
+  document.getElementById("result").innerText =
+    message;
+}
+</script>
+
+</body>
+</html>
